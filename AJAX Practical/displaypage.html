@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Display page</title>
+</head>
+<body>
+    <h1>Following is the list</h1>
+    <button id="btn1">get data</button>
+    <table id="table1" border="5px">
+        <tr>
+            <th>Name</th>
+            <th>Mobile</th>
+            <th>Email</th>
+        </tr>
+
+        <tbody id="tbl">
+
+        </tbody>
+
+    </table>
+
+    <script>
+        let btn = document.getElementById("btn1");
+        btn.addEventListener("click" , function(e){
+            e.preventDefault();
+
+            let table = document.getElementById("tbl");
+           let user = JSON.parse(localStorage.getItem("user")) || [];
+           user.forEach( function(user){
+                let row = 
+                "<tr>"+
+                    "<td>"+user.name+"</td>"+
+                    "<td>"+user.mobile+"</td>"+
+                    "<td>"+user.email+"</td>"+
+                "</tr>";
+                table.innerHTML += row;
+           }
+
+           )
+        })
+    </script>
+</body>
+</html>

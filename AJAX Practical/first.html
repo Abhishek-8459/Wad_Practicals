@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Page</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+    <h1>Please fill the form</h1>
+    <form id="form1">
+        <input type="text" id="name" placeholder="Enter the name"><br>
+        <input type="tel" id="mobile" placeholder="Enter the mobile no"><br>
+        <input type="email" id="email" placeholder="Enter the Email"><br>
+        <input type="submit" value="Register"><br>
+    </form>
+    <script>
+       
+        let frm = document.getElementById("form1")
+        frm.addEventListener("submit" , function(e){
+            e.preventDefault();
+
+            let obj = {
+                        name : document.getElementById("name").value ,
+                        mobile : document.getElementById("mobile").value ,
+                        email : document.getElementById("email").value 
+                    };
+
+            let ajax = new XMLHttpRequest();
+            ajax.open("POST" , "https://jsonplaceholder.typicode.com/posts" , true);
+            ajax.send(JSON.stringify(obj));
+            ajax.onload = function(){
+                if(ajax.status==201){
+                    let obj1 = JSON.parse(localStorage.getItem("user")) || [];
+                    obj1.push(obj);
+                    localStorage.setItem("user",JSON.stringify(obj1));
+                    alert("done!!");
+                }
+            }
+            
+
+        })
+
+    </script>
+</body>
+</html>

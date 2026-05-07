@@ -1,0 +1,24 @@
+.links a{
+    display: block;
+    color: white;
+    padding: 5px;
+    text-decoration: none;
+    border-radius: 10px;
+}
+
+.links a:hover{
+    background-color: white;
+    color: black;
+}
+
+#he{
+    color: white;
+    background-color: black;
+    padding: 5px;
+    margin: 5px;
+    margin-bottom: 20px;
+}
+
+#card_row{
+    color:white;
+}
